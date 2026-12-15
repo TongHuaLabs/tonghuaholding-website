@@ -1,0 +1,6 @@
+/*!
+ * Chart.js v4.6.3
+ * https://www.chartjs.org
+ * (c) 2026 Chart.js Contributors
+ * Released under the MIT License
+ */

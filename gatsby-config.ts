@@ -121,5 +121,4 @@ export const plugins = [
       ],
     },
   },
-  'gatsby-plugin-decap-cms',
 ];

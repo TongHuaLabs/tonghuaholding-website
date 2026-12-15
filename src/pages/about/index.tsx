@@ -16,6 +16,7 @@ import MainLayout from '@/layouts/MainLayout';
 import { useTranslation } from 'gatsby-plugin-react-i18next';
 import { useLg } from '@/hooks/responsive';
 import Seo from '@/components/Seo';
+import type { ImageFile } from '@/types/image';
 
 type AboutPageProps = PageProps<GatsbyTypes.AboutPageQuery>;
 
@@ -50,7 +51,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ data }) => {
       title: string;
       description: string;
       to: string;
-      image: GatsbyTypes.ImageSharp['gatsbyImageData'];
+      image?: ImageFile;
     },
   ] = t('Data.Businesses', {
     returnObjects: true,
@@ -103,9 +104,9 @@ const AboutPage: React.FC<AboutPageProps> = ({ data }) => {
       </section>
 
       {/* Section 2: เหตุการณ์สำคัญ */}
-      <section className="relative flex flex-col px-4 pt-16 lg:px-16 md:pt-20 max-w-5xl mx-auto space-y-10 lg:space-y-4 xl:flex-row-reverse xl:items-center xl:max-w-7xl xl:space-y-0 xl:justify-between">
+      <section className="relative flex flex-col px-4 pt-16 lg:px-16 md:pt-20 max-w-5xl mx-auto gap-10 lg:gap-4 xl:flex-row-reverse xl:items-center xl:max-w-7xl xl:gap-0 xl:justify-between">
         <DotPattern className="hidden text-primary-main z-10 absolute top-20 right-0 xl:block" />
-        <div className="flex flex-col xl:w-[48.5%]">
+        <div className="flex flex-col mt-10 lg:mt-4 xl:mt-0 xl:w-[48.5%]">
           <h2 className="font-bold text-3xl mb-5">
             {t('Pages.About.MainPage.Section-2.Title')}
           </h2>

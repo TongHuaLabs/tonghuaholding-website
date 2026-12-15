@@ -10,7 +10,7 @@ import { Helmet } from 'react-helmet';
 import { useStaticQuery, graphql } from 'gatsby';
 
 type SeoProps = {
-  description?: string;
+  description?: string | null;
   lang?: string;
   meta?: Array<{ name: string; content: string }>;
   image?: string;
@@ -24,22 +24,20 @@ function Seo({
   image,
   title,
 }: SeoProps) {
-  const { site } = useStaticQuery<GatsbyTypes.SeoQuery>(
-    graphql`
-      query Seo {
-        site {
-          pathPrefix
-          siteMetadata {
-            title
-            description
-            twitter
-            defaultMetaImage
-            siteUrl
-          }
+  const { site } = useStaticQuery<GatsbyTypes.SeoQuery>(graphql`
+    query Seo {
+      site {
+        pathPrefix
+        siteMetadata {
+          title
+          description
+          twitter
+          defaultMetaImage
+          siteUrl
         }
       }
-    `,
-  );
+    }
+  `);
 
   const {
     description: siteDescription,
@@ -51,7 +49,7 @@ function Seo({
 
   const { pathPrefix } = site || {};
 
-  const metaDescription = description || siteDescription;
+  const metaDescription = description || siteDescription || '';
   const defaultTitle = siteTitle;
   const metaImage = `${siteUrl}${image || `${pathPrefix}${defaultMetaImage}`}`;
 
@@ -89,7 +87,7 @@ function Seo({
         },
         {
           name: `twitter:creator`,
-          content: twitter,
+          content: twitter || '',
         },
         {
           name: `twitter:title`,

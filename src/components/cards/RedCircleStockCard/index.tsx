@@ -17,7 +17,7 @@ const RedCircleStockCard: React.FC<RedCircleStockCardProps> = ({
   return (
     <div
       className={classNames(
-        'relative flex justify-center items-center bg-neutral-100 rounded-2xl px-8 space-y-24 pb-8',
+        'relative flex justify-center items-center bg-neutral-100 rounded-2xl px-8 pb-8',
         className,
       )}
     >
@@ -29,7 +29,9 @@ const RedCircleStockCard: React.FC<RedCircleStockCardProps> = ({
           {title}
         </span>
       </div>
-      <p className="text-neutral-900 text-center self-start">{description}</p>
+      <p className="mt-24 text-neutral-900 text-center self-start">
+        {description}
+      </p>
     </div>
   );
 };

@@ -23,7 +23,7 @@ ChartJS.register(
 
 type BarChartProps = {
   data: ChartData<'bar', number[], string>;
-  options?: ChartOptions;
+  options?: ChartOptions<'bar'>;
   className?: string;
 };
 

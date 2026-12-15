@@ -1,5 +1,6 @@
 import React from 'react';
 import UnderlineHeader from '@/components/UnderlineHeader';
+import type { ImageFile } from '@/types/image';
 import { BusinessCard } from '@/components/cards';
 import DotPattern from '@/images/dot-pattern.inline.svg';
 import Circles from '@/images/circles.inline.svg';
@@ -24,7 +25,7 @@ type BusinessesSectionProps = {
     title?: string;
     description?: string;
     to?: string;
-    image?: GatsbyTypes.ImageSharp['gatsbyImageData'];
+    image?: ImageFile;
   }[];
   className?: string;
 };

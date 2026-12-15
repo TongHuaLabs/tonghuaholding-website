@@ -1,20 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@100;200;300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@100;200;300;400;500;600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/aspect-ratio';
+
+@theme {
+  --color-primary-main: #D9231D;
+  --color-primary-surface: #F5D7D7;
+  --color-primary-border: #EEBDBD;
+  --color-primary-hover: #A93030;
+  --color-primary-pressed: #89232B;
+  --color-brand-red: #ED1C24;
+  --color-brand-white: #FFFFFF;
+  --color-brand-grey: #5E6061;
+  --color-background: #FFFFFF;
+}
 
 @layer base {
+  /* Keep Tailwind v3 defaults: gray-200 borders and pointer cursor on buttons. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   body {
     font-family: 'IBM Plex Sans Thai', sans-serif;
   }
 }
 
 @layer components {
-  .full-page {
-    min-height: calc(100vh - 64px);
-  }
   .hide-scrollbar::-webkit-scrollbar {
     display: none; /* for Chrome, Safari, and Opera */
   }
@@ -22,17 +45,17 @@
     height: calc(120% - 48px);
   }
   .list {
-    @apply mt-4 !important;
+    @apply mt-4!;
   }
   .timeline-card-arrow {
     @apply self-center border-transparent border-r-primary-main relative right-2;
     border-width: 15px;
   }
   .navbar-active {
-    @apply text-primary-main !important;
+    @apply text-primary-main!;
   }
   .navbar-active-popover {
-    @apply text-primary-main hover:text-white !important;
+    @apply text-primary-main! hover:text-white!;
   }
   .landing {
     height: calc(100vh - 64px);
@@ -44,11 +67,11 @@
 .swiper-pagination-bullets.swiper-pagination-horizontal,
 .swiper-pagination-custom,
 .swiper-pagination-fraction {
-  @apply bottom-0 !important;
+  @apply bottom-0!;
 }
 
 .swiper-pagination-bullet-active {
-  @apply bg-primary-main !important;
+  @apply bg-primary-main!;
 }
 
 .swiper-wrapper {
@@ -57,7 +80,7 @@
 
 .swiper-button-next,
 .swiper-button-prev {
-  @apply text-primary-main !important;
+  @apply text-primary-main!;
 }
 
 @media only screen and (min-width: 1280px) {
@@ -67,11 +90,11 @@
 }
 
 .cover-lg .gatsby-image-wrapper img {
-  @apply rounded-lg !important;
+  @apply rounded-lg!;
 }
 
 .cover-full .gatsby-image-wrapper img {
-  @apply rounded-full !important;
+  @apply rounded-full!;
 }
 
 /* Markdown */

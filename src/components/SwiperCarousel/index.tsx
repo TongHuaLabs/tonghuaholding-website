@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Swiper, SwiperProps } from 'swiper/react';
-import { Autoplay, Navigation, Pagination } from 'swiper';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import CustomNavigation from '@/components/SwiperCarousel/CustomNavigation';
 
 export interface SwiperCarouselProps extends Omit<SwiperProps, 'navigation'> {

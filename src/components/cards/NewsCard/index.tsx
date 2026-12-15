@@ -5,9 +5,9 @@ import classNames from 'classnames';
 
 type NewsCardProps = {
   coverImage?: IGatsbyImageData;
-  title?: string;
-  description?: string;
-  createdAt?: string;
+  title?: string | null;
+  description?: string | null;
+  createdAt?: string | null;
   href?: string;
   className?: string;
 };

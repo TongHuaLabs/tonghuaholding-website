@@ -120,16 +120,15 @@ export const createPages: GatsbyNode['createPages'] = async ({
     const { frontmatter } = node;
     const { lang, slug, category } = frontmatter;
 
-    {
-      lang === 'th' &&
-        actions.createPage({
-          path: `${category}${slug}`,
-          component: path.resolve('src', 'templates', 'MarkdownTemplate.tsx'),
-          context: {
-            category,
-            slug,
-          },
-        });
+    if (lang === 'th') {
+      actions.createPage({
+        path: `${category}${slug}`,
+        component: path.resolve('src', 'templates', 'MarkdownTemplate.tsx'),
+        context: {
+          category,
+          slug,
+        },
+      });
     }
 
     actions.createPage({

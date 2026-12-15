@@ -2,15 +2,15 @@ import classNames from 'classnames';
 import React from 'react';
 import {
   FacebookShareButton,
-  FacebookIcon,
-  TwitterShareButton,
-  TwitterIcon,
+  FacebookLegacyIcon,
+  XShareButton,
+  XLegacyIcon,
   LineShareButton,
-  LineIcon,
+  LineLegacyIcon,
   EmailShareButton,
-  EmailIcon,
+  EmailLegacyIcon,
   TelegramShareButton,
-  TelegramIcon,
+  TelegramLegacyIcon,
 } from 'react-share';
 
 type ShareButtonProps = {
@@ -24,19 +24,19 @@ const ShareButton: React.FC<ShareButtonProps> = ({ url, className }) => {
   return (
     <div className={classNames('flex space-x-3', className)}>
       <FacebookShareButton url={url}>
-        <FacebookIcon size={size} round={true} />
+        <FacebookLegacyIcon size={size} round={true} />
       </FacebookShareButton>
-      <TwitterShareButton url={url}>
-        <TwitterIcon size={size} round={true} />
-      </TwitterShareButton>
+      <XShareButton url={url}>
+        <XLegacyIcon size={size} round={true} />
+      </XShareButton>
       <LineShareButton url={url}>
-        <LineIcon size={size} round={true} />
+        <LineLegacyIcon size={size} round={true} />
       </LineShareButton>
       <TelegramShareButton url={url}>
-        <TelegramIcon size={size} round={true} />
+        <TelegramLegacyIcon size={size} round={true} />
       </TelegramShareButton>
       <EmailShareButton url={url}>
-        <EmailIcon size={size} round={true} />
+        <EmailLegacyIcon size={size} round={true} />
       </EmailShareButton>
     </div>
   );

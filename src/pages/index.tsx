@@ -23,6 +23,20 @@ import type { ImageFile } from '@/types/image';
 
 type IndexPageProps = PageProps<GatsbyTypes.IndexPageQuery>;
 
+// Thai has no spaces between words, so browsers break lines with a dictionary that
+// splits words it does not know, such as the Thai spelling of "holding" in the company
+// name. Break the text only at its spaces.
+const breakOnlyAtSpaces = (text: string): React.ReactNode[] =>
+  text.split(/(\s+)/).map((part, index) =>
+    part.trim() ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 const IndexPage: React.FC<IndexPageProps> = ({ data }) => {
   const { t } = useTranslation();
 
@@ -96,7 +110,7 @@ const IndexPage: React.FC<IndexPageProps> = ({ data }) => {
         <div className="h-full w-full absolute top-0 z-20 px-6 flex flex-col items-left md:items-center justify-center">
           <div className="flex flex-col items-start justify-center space-y-4 md:items-center">
             <h1 className="text-5xl whitespace-pre-line font-bold md:text-center md:text-6xl lg:whitespace-normal text-neutral-50">
-              {t('Pages.Home.Section-1.Title')}
+              {breakOnlyAtSpaces(t('Pages.Home.Section-1.Title'))}
             </h1>
             <h2 className="text-2xl whitespace-pre-line font-bold md:text-center md:text-3xl lg:whitespace-normal text-neutral-50">
               {t('Pages.Home.Section-1-1.Title')}

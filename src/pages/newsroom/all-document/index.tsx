@@ -65,7 +65,7 @@ export default NewsRoomAllDocument;
 
 export const query = graphql`
   query NewsRoomAllDocument($language: String!) {
-    allDocumentJson(sort: { fields: createdAt, order: DESC }) {
+    allDocumentJson(sort: { createdAt: DESC }) {
       edges {
         node {
           createdAt

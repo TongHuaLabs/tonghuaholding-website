@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { useI18next } from 'gatsby-plugin-react-i18next';
 
 export type RouteType = {
@@ -151,13 +150,7 @@ const routeEN: RouteType[] = [
   },
 ];
 
-export const useRoute = () => {
+export const useRoute = (): RouteType[] => {
   const { language } = useI18next();
-  const [routeList, setRouteList] = useState<RouteType[]>([]);
-
-  useEffect(() => {
-    language === 'th' ? setRouteList(routeTH) : setRouteList(routeEN);
-  }, [language]);
-
-  return routeList;
+  return language === 'th' ? routeTH : routeEN;
 };

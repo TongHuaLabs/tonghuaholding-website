@@ -8,6 +8,7 @@ import ContactInfoSection from '@/components/sections/ContactInfoSection';
 import MainLayout from '@/layouts/MainLayout';
 import { useTranslation } from 'gatsby-plugin-react-i18next';
 import Seo from '@/components/Seo';
+import type { ImageFile, ImageSlides } from '@/types/image';
 
 type TonghuaMediaLabsProps =
   PageProps<GatsbyTypes.TonghuaMediaLabsPageQueryQuery>;
@@ -19,31 +20,23 @@ const TonghuaMediaLabs: React.FC<TonghuaMediaLabsProps> = ({ data }) => {
   const { html } = markdownRemark || {};
 
   // businesses
-  const businesses: [
-    {
-      title: string;
-      description: string;
-      to: string;
-      image: GatsbyTypes.ImageSharp['gatsbyImageData'];
-      slides:
-        | {
-            image: GatsbyTypes.ImageSharp['gatsbyImageData'];
-          }
-        | [];
-    },
-  ] = t('Data.Businesses', {
+  const businesses: {
+    title: string;
+    description: string;
+    to: string;
+    image?: ImageFile;
+    slides?: ImageSlides;
+  }[] = t('Data.Businesses', {
     returnObjects: true,
   });
 
   businessesJson?.data?.forEach((item, key) => {
     const { image, to, slides } = item || {};
     businesses[key].image = image;
-    businesses[key].slides = slides || ([] as any);
+    businesses[key].slides = slides || [];
     businesses[key].to = to || '';
   });
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  /* @ts-ignore */
   const { title, description, image, slides } = businesses[3]; // index 3: Tonghua Media Labs
 
   return (

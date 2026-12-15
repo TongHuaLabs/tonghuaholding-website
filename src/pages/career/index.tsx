@@ -10,6 +10,7 @@ import { StaticImage } from 'gatsby-plugin-image';
 import MainLayout from '@/layouts/MainLayout';
 import { useTranslation } from 'gatsby-plugin-react-i18next';
 import Seo from '@/components/Seo';
+import type { ImageFile } from '@/types/image';
 import AdaptabilitySVG from '@/icons/adaptability.inline.svg';
 import CreativitySVG from '@/icons/creativity.inline.svg';
 import InnovationSVG from '@/icons/innovation.inline.svg';
@@ -37,7 +38,7 @@ const CareerPage: React.FC<CareerPageProps> = ({ data }) => {
       title: string;
       occupation: string;
       comment: string;
-      profileImage: GatsbyTypes.ImageSharp['gatsbyImageData'];
+      profileImage?: ImageFile;
     },
   ] = t('Data.Team', {
     returnObjects: true,
@@ -214,7 +215,7 @@ export const query = graphql`
           lang: { eq: $language }
         }
       }
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: [{ frontmatter: { date: DESC } }, { frontmatter: { slug: ASC } }]
       limit: 12
     ) {
       edges {

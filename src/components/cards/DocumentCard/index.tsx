@@ -5,10 +5,10 @@ import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image';
 import { useLg } from '@/hooks/responsive';
 
 type DocumentCardProps = {
-  title?: string;
+  title?: string | null;
   coverImage?: IGatsbyImageData;
-  createdAt?: string;
-  toFile?: string;
+  createdAt?: string | null;
+  toFile?: string | null;
   className?: string;
 };
 

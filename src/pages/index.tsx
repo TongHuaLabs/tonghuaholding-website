@@ -19,6 +19,7 @@ import {
 import { Link, useTranslation } from 'gatsby-plugin-react-i18next';
 import MainLayout from '@/layouts/MainLayout';
 import Seo from '@/components/Seo';
+import type { ImageFile } from '@/types/image';
 
 type IndexPageProps = PageProps<GatsbyTypes.IndexPageQuery>;
 
@@ -53,7 +54,7 @@ const IndexPage: React.FC<IndexPageProps> = ({ data }) => {
     {
       title: string;
       description: string;
-      image: GatsbyTypes.ImageSharp['gatsbyImageData'];
+      image?: ImageFile;
     },
   ] = t('Data.OurBusiness', {
     returnObjects: true,
@@ -69,7 +70,7 @@ const IndexPage: React.FC<IndexPageProps> = ({ data }) => {
       title: string;
       description: string;
       to: string;
-      image: GatsbyTypes.ImageSharp['gatsbyImageData'];
+      image?: ImageFile;
     },
   ] = t('Data.Businesses', {
     returnObjects: true,
@@ -339,7 +340,7 @@ export const query = graphql`
         }
       }
     }
-    allSetAnnouncementJson(sort: { fields: createdAt, order: DESC }, limit: 4) {
+    allSetAnnouncementJson(sort: { createdAt: DESC }, limit: 4) {
       edges {
         node {
           title
@@ -355,7 +356,7 @@ export const query = graphql`
           lang: { eq: $language }
         }
       }
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: { frontmatter: { date: DESC } }
       limit: 4
     ) {
       edges {

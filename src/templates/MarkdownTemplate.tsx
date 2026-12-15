@@ -16,7 +16,7 @@ const MarkdownTemplate = ({
   const { title, description, cover, slug, category, date } = frontmatter || {};
 
   const coverImage =
-    cover?.childImageSharp?.gatsbyImageData.images.fallback.src;
+    cover?.childImageSharp?.gatsbyImageData.images.fallback?.src;
 
   const shareUrl = `${siteUrl}${pathPrefix}${category}${slug}`;
 

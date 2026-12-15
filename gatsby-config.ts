@@ -12,8 +12,6 @@ export const siteMetadata = {
 export const pathPrefix = '';
 
 export const plugins = [
-  `gatsby-plugin-react-helmet`,
-  `gatsby-plugin-smoothscroll`,
   `gatsby-plugin-image`,
   {
     resolve: 'gatsby-plugin-react-svg',
@@ -123,5 +121,5 @@ export const plugins = [
       ],
     },
   },
-  'gatsby-plugin-netlify-cms',
+  'gatsby-plugin-decap-cms',
 ];

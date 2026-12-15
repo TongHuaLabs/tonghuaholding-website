@@ -53,7 +53,7 @@ export default NewsRoomAllSetAnnouncement;
 
 export const query = graphql`
   query NewsRoomAllSetAnnouncement($language: String!) {
-    allSetAnnouncementJson(sort: { fields: order, order: DESC }) {
+    allSetAnnouncementJson(sort: { order: DESC }) {
       edges {
         node {
           title

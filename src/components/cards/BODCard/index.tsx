@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image';
 
 type BODCardProps = {
-  name?: string;
+  name?: string | null;
   occupation?: string;
   profileImage?: IGatsbyImageData;
   href?: string;

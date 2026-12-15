@@ -6,10 +6,10 @@ import { ReadMoreButton } from '@/components/buttons';
 import { useTranslation } from 'gatsby-plugin-react-i18next';
 
 type OpportunityCardProps = {
-  occupation?: string;
-  description?: string;
-  location?: string;
-  contract?: string;
+  occupation?: string | null;
+  description?: string | null;
+  location?: string | null;
+  contract?: string | null;
   href?: string;
   className?: string;
 };

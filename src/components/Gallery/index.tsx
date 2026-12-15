@@ -2,17 +2,10 @@ import React from 'react';
 import SwiperCarousel, { SwiperCarouselProps } from '../SwiperCarousel';
 import { SwiperSlide } from 'swiper/react';
 import { GatsbyImage } from 'gatsby-plugin-image';
+import type { ImageSlides } from '@/types/image';
 
 interface GalleryProps extends SwiperCarouselProps {
-  slidesImage: GatsbyTypes.Maybe<
-    readonly GatsbyTypes.Maybe<{
-      readonly image: GatsbyTypes.Maybe<{
-        readonly childImageSharp: GatsbyTypes.Maybe<
-          Pick<GatsbyTypes.ImageSharp, 'gatsbyImageData'>
-        >;
-      }>;
-    }>[]
-  >;
+  slidesImage?: ImageSlides;
   className?: string;
 }
 
@@ -38,14 +31,17 @@ const Gallery: React.FC<GalleryProps> = ({
       loop
     >
       {slidesImage.map((image, key) => {
+        const imageData = image?.image?.childImageSharp?.gatsbyImageData;
         return (
           <SwiperSlide key={key} className={className}>
             <div className="!aspect-w-16 !aspect-h-9 cover-lg">
-              <GatsbyImage
-                alt=""
-                image={image?.image?.childImageSharp?.gatsbyImageData}
-                className="w-full h-full rounded-lg object-cover"
-              />
+              {imageData && (
+                <GatsbyImage
+                  alt=""
+                  image={imageData}
+                  className="w-full h-full rounded-lg object-cover"
+                />
+              )}
             </div>
           </SwiperSlide>
         );

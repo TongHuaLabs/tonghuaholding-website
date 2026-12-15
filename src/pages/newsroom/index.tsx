@@ -113,7 +113,7 @@ export const query = graphql`
           lang: { eq: $language }
         }
       }
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: { frontmatter: { date: DESC } }
       limit: 6
     ) {
       edges {
@@ -134,7 +134,7 @@ export const query = graphql`
         }
       }
     }
-    allSetAnnouncementJson(sort: { fields: createdAt, order: DESC }, limit: 9) {
+    allSetAnnouncementJson(sort: { createdAt: DESC }, limit: 9) {
       edges {
         node {
           title

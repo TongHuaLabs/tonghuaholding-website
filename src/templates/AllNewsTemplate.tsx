@@ -62,7 +62,6 @@ const AllNewsTemplate = ({
           numPages={numPages}
           feedBasePath="/newsroom/all-news"
           feedRootPath="/newsroom/all-news"
-          className="mt-10 lg:mt-16"
         />
       </section>
     </MainLayout>
@@ -82,7 +81,7 @@ export const pageQuery = graphql`
           category: { regex: "/newsroom/news/" }
         }
       }
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: { frontmatter: { date: DESC } }
     ) {
       nodes {
         html

@@ -58,7 +58,7 @@ export const query = graphql`
           lang: { eq: $language }
         }
       }
-      sort: { fields: frontmatter___order, order: ASC }
+      sort: { frontmatter: { order: ASC } }
     ) {
       edges {
         node {

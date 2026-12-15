@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({
       <Link to="/">
         <img src={THHLogo} className="w-32" />
       </Link>
-      <ul className="flex items-center h-full space-x-6">
+      <ul className="flex items-center h-full gap-6">
         {route.map(({ title, href, menu }, key) => (
           <PopoverNavigation
             key={key}

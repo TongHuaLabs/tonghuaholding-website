@@ -121,7 +121,7 @@ const InvestorPage: React.FC<InvestorPageProps> = ({ data }) => {
       </section>
 
       {/* Section 2: จุดเด่นการลงทุน */}
-      <section className="relative px-4 py-20 lg:px-16 lg:py-28 max-w-7xl mx-auto space-y-10">
+      <section className="relative flex flex-col gap-10 px-4 py-20 lg:px-16 lg:py-28 max-w-7xl mx-auto">
         <UnderlineHeader
           title={t('Pages.Investor.Section-2.Title')}
           className="items-center"
@@ -303,7 +303,7 @@ export default InvestorPage;
 
 export const query = graphql`
   query InvestorPage($language: String!) {
-    allSetAnnouncementJson(sort: { fields: createdAt, order: DESC }, limit: 6) {
+    allSetAnnouncementJson(sort: { createdAt: DESC }, limit: 6) {
       edges {
         node {
           title
@@ -312,7 +312,7 @@ export const query = graphql`
         }
       }
     }
-    allDocumentJson(sort: { fields: createdAt, order: DESC }) {
+    allDocumentJson(sort: { createdAt: DESC }) {
       edges {
         node {
           createdAt

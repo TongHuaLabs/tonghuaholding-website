@@ -9,10 +9,10 @@ type CopyRightType = {
 const CopyRight: React.FC<CopyRightType> = ({ className }) => {
   const { t } = useTranslation();
   return (
-    <div className={classNames('flex flex-col space-y-4', className)}>
+    <div className={classNames('flex flex-col', className)}>
       <p className="text-sm text-neutral-50">{t('Components.CopyRight')}</p>
       <Link
-        className="text-sm font-medium text-neutral-50 hover:underline"
+        className="mt-4 text-sm font-medium text-neutral-50 hover:underline"
         to="/privacy-policy"
       >
         {t('Components.PrivacyPolicy')}

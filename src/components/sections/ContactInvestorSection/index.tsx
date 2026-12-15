@@ -21,9 +21,9 @@ const ContactInvestorSection: React.FC<ContactInvestorSectionProps> = ({
       id="contact-investor"
       className={classNames('bg-neutral-700 overflow-hidden', className)}
     >
-      <div className="flex relative z-10 flex-col space-y-6 py-20 items-center px-4 md:px-6 lg:px-16 max-w-7xl mx-auto">
+      <div className="flex relative z-10 flex-col gap-6 py-20 items-center px-4 md:px-6 lg:px-16 max-w-7xl mx-auto">
         <DotPattern className="absolute top-4 left-4 text-neutral-200 md:left-auto md:right-14 opacity-50" />
-        <h2 className="text-neutral-50 relative text-3xl font-bold text-center">
+        <h2 className="mt-6 text-neutral-50 relative text-3xl font-bold text-center">
           {/* ติดต่อนักลงทุนสัมพันธ์ */}
           {t('Components.ContactInvestorSection.Title')}
         </h2>
@@ -39,7 +39,7 @@ const ContactInvestorSection: React.FC<ContactInvestorSectionProps> = ({
         />
         <MailTo
           mail="contact@tonghuaholding.com"
-          className="mt-2 underline underline-offset-1 text-neutral-50"
+          className="underline underline-offset-1 text-neutral-50"
         />
         <Link to="/investor" className="relative z-50">
           {/* ข้อมูลการลงทุน */}
